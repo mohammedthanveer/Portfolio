@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Thanveer | AI Engineer & Data Analyst</title>
+    <title>Mohammed Thanveer | AI • Security • Engineering</title>
+    <meta name="description" content="Mohammed Thanveer — AI engineering, Python development, application security and data analytics. Explore projects, skills and experiments." />
+    <meta name="theme-color" content="#080b14" />
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
@@ -14,12 +16,12 @@
     <style>
         /* --- 1. VARIABLES & RESET --- */
         :root {
-            --bg-dark: #0f172a;
-            --bg-card: #1e293b;
+            --bg-dark: #080b14;
+            --bg-card: rgba(18, 25, 42, 0.82);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
-            --accent-gradient: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            --accent-glow: rgba(59, 130, 246, 0.5);
+            --accent-gradient: linear-gradient(120deg, #5eead4, #60a5fa 48%, #c084fc);
+            --accent-glow: rgba(94, 234, 212, 0.28);
             --border-color: #334155;
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -180,6 +182,75 @@
         .bar-bg { width: 100%; background: #334155; height: 8px; border-radius: 4px; overflow: hidden; margin-top: 5px; }
         .bar-fill { height: 100%; background: var(--accent-gradient); width: 0; transition: width 1.5s ease-out; }
 
+
+        /* --- SIGNATURE INTERACTION LAYER --- */
+        html { scroll-padding-top: 86px; }
+        body::before {
+            content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+            background-image: linear-gradient(rgba(148,163,184,.035) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(148,163,184,.035) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, black, transparent 88%);
+        }
+        .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 2000;
+            background: linear-gradient(90deg,#5eead4,#60a5fa,#c084fc); box-shadow: 0 0 16px #60a5fa; }
+        .nav-actions { display:flex; align-items:center; gap:12px; }
+        .icon-btn { border:1px solid var(--border-color); background:rgba(255,255,255,.045); color:#e2e8f0;
+            border-radius:10px; padding:9px 12px; cursor:pointer; transition:var(--transition); }
+        .icon-btn:hover { border-color:#5eead4; color:#5eead4; transform:translateY(-2px); }
+        .hero { min-height:760px; height:100svh; overflow:hidden; }
+        .hero::before, .hero::after { content:""; position:absolute; border-radius:50%; filter:blur(2px); pointer-events:none; }
+        .hero::before { width:440px;height:440px;right:8%;top:18%;background:radial-gradient(circle,rgba(96,165,250,.16),transparent 68%); }
+        .hero::after { width:360px;height:360px;right:28%;bottom:2%;background:radial-gradient(circle,rgba(192,132,252,.12),transparent 70%); }
+        .hero-content { position:relative; z-index:1; }
+        .eyebrow { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(94,234,212,.25);
+            background:rgba(94,234,212,.06); color:#99f6e4; padding:7px 12px; border-radius:99px;
+            font:600 .78rem monospace; letter-spacing:.08em; margin-bottom:22px; }
+        .live-dot { width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 12px #5eead4; }
+        .hero-content h1 { font-size:clamp(3rem,7vw,5.8rem); letter-spacing:-.055em; }
+        .hero-content p { max-width:680px; }
+        .hero-actions { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
+        .btn-secondary { display:inline-block;padding:11px 25px;border:1px solid #475569;border-radius:50px;
+            color:#e2e8f0;text-decoration:none;font-weight:600;transition:var(--transition); }
+        .btn-secondary:hover { border-color:#5eead4;color:#5eead4;transform:translateY(-3px); }
+        .section-kicker { color:#5eead4;text-transform:uppercase;letter-spacing:.18em;font:600 .75rem monospace;margin-bottom:10px; }
+        .section-intro { color:var(--text-secondary);max-width:680px;margin-top:-24px;margin-bottom:32px; }
+        .filter-bar { display:flex;flex-wrap:wrap;gap:10px;margin:25px 0 8px; }
+        .filter-btn { padding:8px 15px;border:1px solid var(--border-color);border-radius:99px;background:transparent;color:#cbd5e1;cursor:pointer; }
+        .filter-btn.active,.filter-btn:hover { background:rgba(94,234,212,.1);border-color:#5eead4;color:#99f6e4; }
+        .project-card { background:linear-gradient(145deg,rgba(30,41,59,.9),rgba(12,18,32,.96)); }
+        .project-card[hidden] { display:none; }
+        .project-link { color:#99f6e4;text-decoration:none;font-weight:600;display:inline-flex;gap:8px;margin-top:18px; }
+        .project-link:hover { color:#fff; }
+        .skill-inspector { margin-top:28px;padding:22px 24px;border:1px solid rgba(94,234,212,.25);
+            background:linear-gradient(120deg,rgba(94,234,212,.07),rgba(96,165,250,.06));border-radius:14px;min-height:90px; }
+        .skill-inspector strong { color:#99f6e4; }
+        .terminal { position:fixed;inset:0;z-index:3000;background:rgba(2,6,23,.78);backdrop-filter:blur(12px);
+            display:none;align-items:flex-start;justify-content:center;padding:14vh 18px 20px; }
+        .terminal.open { display:flex; }
+        .terminal-box { width:min(620px,100%);border:1px solid #475569;border-radius:18px;background:#0b1220;
+            box-shadow:0 25px 90px rgba(0,0,0,.55);overflow:hidden; }
+        .terminal-top { padding:14px 18px;border-bottom:1px solid #263449;color:#94a3b8;font: .8rem monospace;display:flex;justify-content:space-between; }
+        .terminal-input { width:100%;padding:20px;background:transparent;border:0;outline:0;color:#f8fafc;font:1rem monospace; }
+        .terminal-list { padding:0 10px 12px; }
+        .terminal-list a { display:flex;justify-content:space-between;padding:12px;border-radius:9px;color:#cbd5e1;text-decoration:none; }
+        .terminal-list a:hover { background:#172338;color:#99f6e4; }
+        .terminal-hint { color:#64748b;font-size:.75rem;padding:0 18px 16px; }
+        .back-top { position:fixed;right:22px;bottom:22px;z-index:900;width:44px;height:44px;border-radius:50%;
+            border:1px solid #475569;background:#111c2e;color:#99f6e4;cursor:pointer;opacity:0;pointer-events:none;transition:var(--transition); }
+        .back-top.visible { opacity:1;pointer-events:auto; }
+        .footer-signature { color:#64748b;font: .8rem monospace;letter-spacing:.08em;margin-top:10px; }
+        @media (max-width:768px) {
+            .nav-actions { gap:8px; }
+            .nav-content { height:64px; }
+            .hero { min-height:680px; }
+            .hero-content h1 { font-size:clamp(2.8rem,12vw,4rem); }
+            .terminal { padding-top:10vh; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *,*::before,*::after { scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important; }
+        }
+
         /* Mobile */
         @media (max-width: 768px) {
             .hero-content h1 { font-size: 2.5rem; }
@@ -224,36 +295,41 @@
 
     <nav>
         <div class="container nav-content">
-            <div class="logo">MT<span style="color:#3b82f6">.</span></div>
+            <div class="logo"><a href="#hero" style="color:inherit;text-decoration:none">MT<span style="color:#5eead4">.</span></a></div>
             <div class="nav-links">
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#experience">Experience</a>
-                <a href="#contact" class="btn" style="padding: 8px 20px;">Hire Me</a>
+                <a href="#contact" class="btn" style="padding: 8px 20px;">Let’s Connect</a>
             </div>
+            <div class="nav-actions"><button class="icon-btn" id="command-open" aria-label="Open quick navigation">⌘ K</button></div>
         </div>
     </nav>
 
+    <div class="scroll-progress" id="scroll-progress"></div>
     <header class="hero" id="hero">
         <div class="container hero-content hidden">
+            <div class="eyebrow"><span class="live-dot"></span> ENGINEERING THE NEXT ITERATION</div>
             <div class="role-wrapper"><span class="typewriter" id="role-text"></span></div>
             <h1>Mohamed Thanveer</h1>
-            <p>Building intelligent systems and analytics solutions that improve decision-making accuracy by up to <strong style="color:#fff">40%</strong>.</p>
+            <p>I build with Python, explore applied AI, and turn complex data into useful systems. My current direction sits at the intersection of AI engineering and secure software.</p>
             
             <div class="stat-badge">
                 <i class="fa-solid fa-bolt" style="color: gold;"></i>
-                <span>Impact: <span class="stat-number">+25%</span> Real-time Performance in last project</span>
+                <span>FOCUS: <span class="stat-number">BUILD • TEST • IMPROVE</span></span>
             </div>
 
-            <div style="margin-top: 40px;">
-                <a href="#projects" class="btn">View My Impact</a>
+            <div class="hero-actions" style="margin-top:40px;">
+                <a href="#projects" class="btn">Explore Projects ↗</a>
+                <a href="https://github.com/mohammedthanveer" target="_blank" rel="noopener" class="btn-secondary">GitHub Profile ↗</a>
             </div>
         </div>
     </header>
 
     <section class="section-padding" id="skills">
         <div class="container">
-            <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px;">Technical Skills</h2>
+            <div class="section-kicker">01 / TOOLKIT</div><h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px;">Technical Skills</h2>
+            <p class="section-intro">Tap a skill to see where it fits into the systems I build and the problems I explore.</p>
             
             <div class="skills-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
                 <div>
@@ -297,15 +373,18 @@
                     </div>
                 </div>
             </div>
+            <div class="skill-inspector" id="skill-inspector" aria-live="polite"><strong>Skill console</strong><p style="color:var(--text-secondary);margin-top:6px;">Select any skill above to inspect its practical context.</p></div>
         </div>
     </section>
 
     <section class="section-padding" id="projects" style="background: #0b1120;">
         <div class="container">
-            <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px;">Featured Projects</h2>
+            <div class="section-kicker">02 / SELECTED BUILDS</div><h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px;">Featured Projects</h2>
+            <p class="section-intro">A selection of analytics, automation and engineering work. Use the filters to explore by theme.</p>
+            <div class="filter-bar" role="group" aria-label="Filter projects"><button class="filter-btn active" data-filter="all">All builds</button><button class="filter-btn" data-filter="ai">AI & Trading</button><button class="filter-btn" data-filter="data">Data & Analytics</button></div>
             
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="project-card" data-category="ai">
                     <div class="card-header">
                         <i class="fa-regular fa-folder-open folder-icon"></i>
                         <i class="fa-brands fa-github" style="font-size:1.2rem; cursor:pointer;"></i>
@@ -315,11 +394,11 @@
                         <span class="metric">Real-time Analysis</span>
                         <span class="metric">Automated Execution</span>
                     </div>
-                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">Developed an AI-driven bot for real-time stock analysis and automated order execution. Implemented RSI, SMA, and MACD indicators with configurable JSON parameters. Optimized risk management by enabling dynamic strategy adjustment.</p>
-                    <div class="tech-stack">Python • Pandas • NumPy • TA-Lib • API Integration • Risk Management</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">Developed a Python-based algorithmic trading system exploring market signals, configurable RSI, SMA and MACD strategies, dynamic risk controls, and structured trade analysis.</p>
+                    <div class="tech-stack">Python • Pandas • NumPy • TA-Lib • APIs • Risk Controls</div><a class="project-link" href="https://github.com/mohammedthanveer/QUANTARA" target="_blank" rel="noopener">Explore QUANTARA ↗</a>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-category="data">
                     <div class="card-header">
                         <i class="fa-regular fa-folder-open folder-icon"></i>
                         <i class="fa-brands fa-github" style="font-size:1.2rem; cursor:pointer;"></i>
@@ -330,10 +409,10 @@
                         <span class="metric">KPI Tracking</span>
                     </div>
                     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">Designed interactive dashboards analyzing route performance, cancellations, and revenue. Built automated KPI dashboards with regional drill-downs for decision-making.</p>
-                    <div class="tech-stack">Excel • SQL • Power BI • Tableau</div>
+                    <div class="tech-stack">Excel • SQL • Power BI • Tableau</div><a class="project-link" href="https://github.com/mohammedthanveer/HR-Analytics-project" target="_blank" rel="noopener">View repository ↗</a>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card" data-category="data">
                     <div class="card-header">
                         <i class="fa-regular fa-folder-open folder-icon"></i>
                         <i class="fa-brands fa-github" style="font-size:1.2rem; cursor:pointer;"></i>
@@ -352,7 +431,7 @@
 
     <section class="section-padding" id="experience">
         <div class="container">
-            <h2 class="gradient-text" style="font-size: 2.5rem; text-align: center; margin-bottom: 60px;">Professional Timeline</h2>
+            <div class="section-kicker" style="text-align:center">03 / THE JOURNEY</div><h2 class="gradient-text" style="font-size: 2.5rem; text-align: center; margin-bottom: 60px;">Professional Timeline</h2>
             
             <div class="timeline">
                 <div class="timeline-item hidden">
@@ -387,7 +466,7 @@
 
     <section class="section-padding" id="growth">
         <div class="container">
-            <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px;">Learning Evolution</h2>
+            <div class="section-kicker">04 / ALWAYS IN PROGRESS</div><h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 16px;">Learning Evolution</h2><p class="section-intro">Areas I am actively developing. These are self-assessed learning indicators, not formal proficiency certifications.</p>
             <div class="growth-container hidden">
                 <div class="progress-bar-container">
                     <div style="display:flex; justify-content:space-between;">
@@ -416,7 +495,7 @@
 
     <section class="section-padding" id="contact" style="background: #0b1120;">
         <div class="container">
-            <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px; text-align: center;">Get In Touch</h2>
+            <div class="section-kicker" style="text-align:center">05 / OPEN TO GOOD PROBLEMS</div><h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px; text-align: center;">Let’s Build Something</h2>
             
             <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
                 <a href="tel:+919384648077" style="text-decoration: none; color: inherit; display: block; transition: var(--transition);" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
@@ -475,8 +554,26 @@
         </div>
     </section>
 
+
+    <div class="terminal" id="command-panel" aria-hidden="true">
+      <div class="terminal-box" role="dialog" aria-modal="true" aria-label="Quick navigation">
+        <div class="terminal-top"><span>THANVEER / QUICK NAVIGATION</span><button class="icon-btn" id="command-close" aria-label="Close">ESC</button></div>
+        <input class="terminal-input" id="command-search" type="text" placeholder="Search sections or actions..." autocomplete="off" />
+        <div class="terminal-list" id="command-list">
+          <a href="#skills"><span>Explore skills</span><span>↗</span></a>
+          <a href="#projects"><span>Browse projects</span><span>↗</span></a>
+          <a href="#experience"><span>Experience timeline</span><span>↗</span></a>
+          <a href="#growth"><span>Learning evolution</span><span>↗</span></a>
+          <a href="#contact"><span>Contact me</span><span>↗</span></a>
+          <a href="https://github.com/mohammedthanveer" target="_blank" rel="noopener"><span>Open GitHub profile</span><span>↗</span></a>
+        </div>
+        <div class="terminal-hint">Tip: press Ctrl / ⌘ + K anytime · Esc to close</div>
+      </div>
+    </div>
+    <button class="back-top" id="back-top" aria-label="Back to top">↑</button>
+
     <footer style="padding: 50px 0; text-align: center; border-top: 1px solid var(--border-color);">
-        <p style="color: var(--text-secondary);">Designed by Mohamed Thanveer. &copy; 2025</p>
+        <p style="color: var(--text-secondary);">Designed & engineered by Mohammed Thanveer.</p><div class="footer-signature">INDEPENDENT THINKING · CONTINUOUS BUILDING · SECURE BY DESIGN</div>
     </footer>
 
     <script>
@@ -619,6 +716,73 @@
                     });
             });
         });
+
+        // --- QUICK NAVIGATION / COMMAND PALETTE ---
+        const panel = document.getElementById('command-panel');
+        const searchBox = document.getElementById('command-search');
+        const commandOpen = document.getElementById('command-open');
+        const commandClose = document.getElementById('command-close');
+        const openPanel = () => { panel.classList.add('open'); panel.setAttribute('aria-hidden','false'); searchBox.value=''; filterCommands(''); searchBox.focus(); };
+        const closePanel = () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden','true'); commandOpen.focus(); };
+        commandOpen.addEventListener('click', openPanel);
+        commandClose.addEventListener('click', closePanel);
+        panel.addEventListener('click', e => { if(e.target === panel) closePanel(); });
+        document.addEventListener('keydown', e => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openPanel(); }
+            if (e.key === 'Escape' && panel.classList.contains('open')) closePanel();
+        });
+        function filterCommands(q) {
+            document.querySelectorAll('#command-list a').forEach(a => a.style.display = a.textContent.toLowerCase().includes(q.toLowerCase()) ? 'flex' : 'none');
+        }
+        searchBox.addEventListener('input', e => filterCommands(e.target.value));
+        document.querySelectorAll('#command-list a[href^="#"]').forEach(a => a.addEventListener('click', closePanel));
+
+        // --- PROJECT FILTERS ---
+        document.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.hidden = filter !== 'all' && card.dataset.category !== filter;
+            });
+        }));
+
+        // --- SKILL INSPECTOR ---
+        const skillNotes = {
+            'Python':'Used for data workflows, automation, API integration and algorithmic trading experiments.',
+            'Java':'A core programming language in my software engineering foundation.',
+            'MySQL':'Relational querying, data extraction and analytical workflows.',
+            'Power BI':'Dashboarding, KPI monitoring and communicating business insights.',
+            'Tableau':'Visual analytics and interactive data storytelling.',
+            'Excel (Pivot Tables, VBA, Macros)':'Spreadsheet analysis, reporting automation and repeatable workflows.',
+            'LLMs & Prompt Engineering':'Exploring language-model applications, prompting patterns and retrieval workflows.',
+            'API Integration':'Connecting services and building data exchange workflows.',
+            'Risk Management':'Position sizing concepts, configurable limits and systematic controls.',
+            'Automation & Algorithmic Trading':'Python-driven market analysis, indicator logic and workflow automation.'
+        };
+        document.querySelectorAll('.skill-tag').forEach(tag => {
+            tag.setAttribute('tabindex','0'); tag.setAttribute('role','button');
+            const inspect = () => {
+                const label = tag.textContent.trim();
+                document.getElementById('skill-inspector').innerHTML = '<strong>' + label.replace(/[&<>"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s])) + '</strong><p style="color:var(--text-secondary);margin-top:6px;">' + (skillNotes[label] || 'Part of my evolving engineering toolkit. I am developing this through focused study and practical projects.') + '</p>';
+                document.querySelectorAll('.skill-tag').forEach(t => t.classList.toggle('active',t===tag));
+            };
+            tag.addEventListener('click',inspect);
+            tag.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inspect();}});
+        });
+
+        // --- SCROLL PROGRESS + BACK TO TOP ---
+        const progress = document.getElementById('scroll-progress');
+        const topButton = document.getElementById('back-top');
+        const updateScrollUI = () => {
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+            topButton.classList.toggle('visible', window.scrollY > 500);
+        };
+        window.addEventListener('scroll', updateScrollUI, {passive:true});
+        updateScrollUI();
+        topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
     </script>
 </body>
 </html>
