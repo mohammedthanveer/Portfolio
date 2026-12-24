@@ -428,7 +428,7 @@
                         <span class="metric">Automated Execution</span>
                     </div>
                     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">Developed a Python-based algorithmic trading system exploring market signals, configurable RSI, SMA and MACD strategies, dynamic risk controls, and structured trade analysis.</p>
-                    <div class="tech-stack">Python • Pandas • NumPy • TA-Lib • APIs • Risk Controls</div><a class="project-link" href="https://github.com/mohammedthanveer/QUANTARA" target="_blank" rel="noopener">Explore QUANTARA ↗</a>
+                    <div class="tech-stack">Python • Pandas • NumPy • TA-Lib • APIs • Risk Controls</div><button class="case-open" type="button" data-case="quantara">Open case study <span>↗</span></button><a class="project-link" href="https://github.com/mohammedthanveer/QUANTARA" target="_blank" rel="noopener">Explore QUANTARA ↗</a>
                 </div>
 
                 <div class="project-card" data-category="data">
@@ -442,7 +442,7 @@
                         <span class="metric">KPI Tracking</span>
                     </div>
                     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">Designed interactive dashboards analyzing route performance, cancellations, and revenue. Built automated KPI dashboards with regional drill-downs for decision-making.</p>
-                    <div class="tech-stack">Excel • SQL • Power BI • Tableau</div><a class="project-link" href="https://github.com/mohammedthanveer/HR-Analytics-project" target="_blank" rel="noopener">View repository ↗</a>
+                    <div class="tech-stack">Excel • SQL • Power BI • Tableau</div><button class="case-open" type="button" data-case="aviation">Open case study <span>↗</span></button><a class="project-link" href="https://github.com/mohammedthanveer/HR-Analytics-project" target="_blank" rel="noopener">View repository ↗</a>
                 </div>
 
                 <div class="project-card" data-category="data">
@@ -456,7 +456,7 @@
                         <span class="metric">Retention Insights</span>
                     </div>
                     <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 15px;">Executed full HR analytics pipeline: data cleaning, transformation, visualization. Provided insights on attrition and job satisfaction to improve retention strategies.</p>
-                    <div class="tech-stack">Excel • MySQL • Power BI • Tableau</div>
+                    <div class="tech-stack">Excel • MySQL • Power BI • Tableau</div><button class="case-open" type="button" data-case="hr">Open case study <span>↗</span></button>
                 </div>
             </div>
         </div>
@@ -831,6 +831,74 @@
         window.addEventListener('scroll', updateScrollUI, {passive:true});
         updateScrollUI();
         topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+
+        // IMMERSIVE PROJECT TERMINAL
+        const projectTerminal=document.getElementById('project-terminal');
+        const terminalCommand=document.getElementById('terminal-command');
+        const terminalOutput=document.getElementById('terminal-output');
+        const openTerminal=()=>{projectTerminal.classList.add('open');projectTerminal.setAttribute('aria-hidden','false');setTimeout(()=>terminalCommand.focus(),80);};
+        const closeTerminal=()=>{projectTerminal.classList.remove('open');projectTerminal.setAttribute('aria-hidden','true');};
+        document.getElementById('terminal-open-hero')?.addEventListener('click',openTerminal);
+        document.getElementById('terminal-close')?.addEventListener('click',closeTerminal);
+        projectTerminal?.addEventListener('click',e=>{if(e.target===projectTerminal)closeTerminal();});
+        const terminalProjects={
+          quantara:{name:'QUANTARA',description:'Python-based stock analysis and trading research system exploring market signals, configurable indicators and risk-management logic.',tools:'Python · Pandas · NumPy · TA-Lib · yFinance',url:'https://github.com/mohammedthanveer/QUANTARA'},
+          aviation:{name:'Aviation Analytics',description:'Interactive analysis of route performance, cancellations and revenue, with KPI dashboards and regional drill-downs.',tools:'Excel · SQL · Power BI · Tableau',url:'https://github.com/mohammedthanveer/Portfolio'},
+          hr:{name:'HR Analytics',description:'Data cleaning, transformation and visualisation to analyse employee attrition and job satisfaction.',tools:'Excel · MySQL · Power BI · Tableau',url:'https://github.com/mohammedthanveer/HR-Analytics-project'}
+        };
+        function runTerminalCommand(raw){
+          const cmd=raw.trim().toLowerCase();if(!cmd)return;
+          const line=document.createElement('div');line.innerHTML='<span class="cmd">visitor@thanveer:~$</span> '+raw.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+          terminalOutput.appendChild(line);const out=document.createElement('div');
+          const safe=v=>v.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+          if(cmd==='help')out.innerHTML='Commands: <b>help</b>, <b>about</b>, <b>projects</b>, <b>open quantara</b>, <b>open aviation</b>, <b>open hr</b>, <b>contact</b>, <b>clear</b>.';
+          else if(cmd==='about')out.textContent='Mohamed Thanveer — Data Analyst / Business Intelligence. Python, SQL, Power BI, Excel, Tableau. Currently pursuing MCA (2026–2028 expected).';
+          else if(cmd==='projects')out.innerHTML=Object.entries(terminalProjects).map(([k,p])=>'• <b>'+safe(k)+'</b> — '+safe(p.name)).join('<br>');
+          else if(cmd.startsWith('open ')){const p=terminalProjects[cmd.slice(5).trim()];if(p)out.innerHTML='<b>'+safe(p.name)+'</b><br>'+safe(p.description)+'<br><span class="muted">'+safe(p.tools)+'</span><br><a href="'+p.url+'" target="_blank" rel="noopener">Open project ↗</a>';else out.textContent='Project not found. Try: projects';}
+          else if(cmd==='contact')out.innerHTML='Email: <a href="mailto:thanveerm579@gmail.com">thanveerm579@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/mohammed-thanveer27" target="_blank" rel="noopener">mohammed-thanveer27</a>';
+          else if(cmd==='clear'){terminalOutput.innerHTML='';return;}
+          else out.textContent='Command not recognised. Type help for available commands.';
+          terminalOutput.appendChild(out);terminalOutput.scrollTop=terminalOutput.scrollHeight;
+        }
+        document.getElementById('terminal-form')?.addEventListener('submit',e=>{e.preventDefault();runTerminalCommand(terminalCommand.value);terminalCommand.value='';});
+        document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>{runTerminalCommand(b.dataset.command);terminalCommand.focus();}));
+
+        // PROJECT CASE STUDIES
+        const caseData={
+          quantara:{title:'AI-Powered Trading Research',summary:'A Python-based stock analysis and trading research system. The work focuses on technical indicators and risk-aware evaluation.',work:['Developed a stock analysis and trading research workflow.','Implemented configurable RSI, SMA and MACD indicators.','Used risk-management logic to evaluate trading strategies.'],tools:['Python','Pandas','NumPy','TA-Lib','yFinance'],url:'https://github.com/mohammedthanveer/QUANTARA'},
+          aviation:{title:'Aviation Analytics — Route Optimisation',summary:'An analytics project designed to make operational performance easier to inspect through interactive dashboards.',work:['Analysed route performance, cancellations and revenue.','Built KPI dashboards with regional drill-downs.','Structured views to support business decision-making.'],tools:['Excel','SQL','Power BI','Tableau'],url:'https://github.com/mohammedthanveer/Portfolio'},
+          hr:{title:'HR Analytics — Workforce Insights',summary:'A workforce analytics project exploring employee attrition and job satisfaction through a data preparation and visualisation workflow.',work:['Performed data cleaning and transformation.','Visualised workforce measures and patterns.','Analysed attrition and job satisfaction to generate insights.'],tools:['Excel','MySQL','Power BI','Tableau'],url:'https://github.com/mohammedthanveer/HR-Analytics-project'}
+        };
+        const caseModal=document.getElementById('case-modal');
+        function closeCase(){if(!caseModal)return;caseModal.classList.remove('open');caseModal.setAttribute('aria-hidden','true');}
+        function openCase(key){
+          const d=caseData[key];if(!d)return;
+          document.getElementById('case-title').textContent=d.title;document.getElementById('case-summary').textContent=d.summary;
+          document.getElementById('case-work').innerHTML=d.work.map(x=>'<li>'+x.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))+'</li>').join('');
+          document.getElementById('case-tools').innerHTML=d.tools.map(x=>'<span>'+x+'</span>').join('');
+          document.getElementById('case-link').href=d.url;caseModal.classList.add('open');caseModal.setAttribute('aria-hidden','false');
+        }
+        document.querySelectorAll('.case-open').forEach(b=>b.addEventListener('click',()=>openCase(b.dataset.case)));
+        document.getElementById('case-close')?.addEventListener('click',closeCase);
+        caseModal?.addEventListener('click',e=>{if(e.target===caseModal)closeCase();});
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeTerminal();closeCase();}});
+
+        // POINTER-DRIVEN 3D PARALLAX
+        const heroStage=document.getElementById('hero-stage');
+        if(heroStage&&window.matchMedia('(pointer:fine)').matches){
+          heroStage.addEventListener('pointermove',e=>{const r=heroStage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5;const y=(e.clientY-r.top)/r.height-.5;heroStage.style.transform='rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg)';});
+          heroStage.addEventListener('pointerleave',()=>{heroStage.style.transform='rotateY(0) rotateX(0)';});
+        }
+
+        // CUSTOM CURSOR — disabled on touch devices and reduced-motion preferences
+        if(window.matchMedia('(pointer:fine)').matches&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');let mx=0,my=0,rx=0,ry=0;
+          document.body.classList.add('cursor-ready');
+          window.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px';});
+          const moveRing=()=>{rx+=(mx-rx)*.16;ry+=(my-ry)*.16;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(moveRing);};moveRing();
+          document.querySelectorAll('a,button,.skill-tag').forEach(el=>{el.addEventListener('pointerenter',()=>document.body.classList.add('cursor-hover'));el.addEventListener('pointerleave',()=>document.body.classList.remove('cursor-hover'));});
+        }
 
     </script>
 </body>
