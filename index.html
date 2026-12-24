@@ -11,9 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-
-    <style>
+<style>
         /* --- 1. VARIABLES & RESET --- */
         :root {
             --bg-dark: #080b14;
@@ -259,21 +257,7 @@
             .skills-grid { grid-template-columns: 1fr; gap: 30px; }
             .nav-links { display: none; }
             .stat-badge { font-size: 0.9rem; padding: 8px 15px; }
-            
-            /* Contact sections mobile */
-            .container { padding: 0 15px; }
-            section { padding: 80px 0; }
-            
-            /* Contact form mobile */
-            #contact-form form { gap: 15px; }
-            #contact-form input, #contact-form textarea { font-size: 16px; } /* Prevents zoom on iOS */
-            #contact-form button { align-self: stretch; text-align: center; }
-            
-            /* Contact info mobile */
-            .container > div[style*="display: flex"] { gap: 20px; }
-            .container > div[style*="display: flex"] > a > div { padding: 15px; }
-            
-            /* Projects mobile */
+/* Projects mobile */
             .projects-grid { grid-template-columns: 1fr; gap: 20px; }
             .project-card { padding: 20px; }
             
@@ -327,7 +311,7 @@
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
                 <a href="#experience">Experience</a>
-                <a href="#contact" class="btn" style="padding: 8px 20px;">Let’s Connect</a>
+                <a href="#contact" class="btn" style="padding: 8px 20px;">Connect</a>
             </div>
             <div class="nav-actions"><button class="icon-btn" id="command-open" aria-label="Open quick navigation">⌘ K</button></div>
         </div>
@@ -551,37 +535,8 @@
         </div>
     </section>
 
-    <section class="section-padding" id="contact-form" style="background: var(--bg-card);">
-        <div class="container">
-            <h2 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 40px; text-align: center;">Contact Me</h2>
-            
-            <div style="max-width: 600px; margin: 0 auto;">
-                <div id="contact-status" style="display: none; padding: 15px; margin-bottom: 20px; border-radius: 8px; text-align: center; font-weight: 600;"></div>
-                
-                <form id="myContactForm" style="display: flex; flex-direction: column; gap: 20px;">
-                    <div>
-                        <label for="visitor_name" style="display: block; margin-bottom: 5px; color: var(--text-primary); font-weight: 600;">Your Name</label>
-                        <input type="text" id="visitor_name" name="visitor_name" style="width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 1rem;" placeholder="Enter your name" required>
-                    </div>
-                    
-                    <div>
-                        <label for="visitor_email" style="display: block; margin-bottom: 5px; color: var(--text-primary); font-weight: 600;">Your Email</label>
-                        <input type="email" id="visitor_email" name="visitor_email" style="width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 1rem;" placeholder="Enter your email" required>
-                    </div>
-                    
-                    <div>
-                        <label for="visitor_message" style="display: block; margin-bottom: 5px; color: var(--text-primary); font-weight: 600;">Your Message</label>
-                        <textarea id="visitor_message" name="visitor_message" rows="5" style="width: 100%; padding: 12px; background: var(--bg-dark); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 1rem; resize: vertical;" placeholder="Enter your message" required></textarea>
-                    </div>
-                    
-                    <button type="submit" style="padding: 12px 30px; background: var(--accent-gradient); color: white; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: var(--transition); align-self: flex-start;">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
 
-
-    <div class="project-terminal" id="project-terminal" aria-hidden="true">
+<div class="project-terminal" id="project-terminal" aria-hidden="true">
       <div class="terminal-window" role="dialog" aria-modal="true" aria-label="Interactive project terminal">
         <div class="terminal-bar"><div class="terminal-lights"><i></i><i></i><i></i></div><span>thanveer@portfolio: ~/projects</span><button type="button" class="terminal-x" id="terminal-close" aria-label="Close terminal">×</button></div>
         <div class="terminal-body"><div class="terminal-welcome">Interactive project directory <span>v1.0.0</span><br>Type <b>help</b> to see available commands.</div>
@@ -606,7 +561,7 @@
           <a href="#projects"><span>Browse projects</span><span>↗</span></a>
           <a href="#experience"><span>Experience timeline</span><span>↗</span></a>
           <a href="#growth"><span>Learning evolution</span><span>↗</span></a>
-          <a href="#contact"><span>Contact me</span><span>↗</span></a>
+          <a href="#contact"><span>Connect</span><span>↗</span></a>
           <a href="https://github.com/mohammedthanveer" target="_blank" rel="noopener"><span>Open GitHub profile</span><span>↗</span></a>
         </div>
         <div class="terminal-hint">Tip: press Ctrl / ⌘ + K anytime · Esc to close</div>
@@ -674,90 +629,6 @@
             });
         });
 
-        // --- CONTACT FORM HANDLING ---
-        // Initialize EmailJS
-        (function() {
-            emailjs.init('7p4j2hEn_lIb4btXk');
-        })();
-        
-        // Handle form submission
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM loaded, initializing contact form...');
-            
-            const form = document.getElementById('myContactForm');
-            const statusDiv = document.getElementById('contact-status');
-            
-            if (!form) {
-                console.error('Form myContactForm not found!');
-                return;
-            }
-            
-            console.log('Form found, attaching submit listener...');
-            
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                console.log('Form submitted!');
-                
-                const submitBtn = form.querySelector('button[type="submit"]');
-                const originalText = submitBtn.textContent;
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Sending...';
-                
-                // Show status message
-                statusDiv.style.display = 'block';
-                statusDiv.style.background = 'rgba(59, 130, 246, 0.2)';
-                statusDiv.style.color = '#60a5fa';
-                statusDiv.textContent = 'Sending your message...';
-                
-                // Get form values
-                const now = new Date();
-                const timestamp = now.toLocaleString('en-US', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit',
-                    second: '2-digit',
-                    timeZoneName: 'short'
-                });
-                
-                const templateParams = {
-                    from_name: document.getElementById('visitor_name').value,
-                    from_email: document.getElementById('visitor_email').value,
-                    message: document.getElementById('visitor_message').value,
-                    timestamp: timestamp
-                };
-                
-                console.log('Sending email with data:', templateParams);
-                
-                // Send email
-                emailjs.send('service_thanveer', 'template_k856l2v', templateParams)
-                    .then(function(response) {
-                        console.log('SUCCESS:', response);
-                        statusDiv.style.background = 'rgba(34, 197, 94, 0.2)';
-                        statusDiv.style.color = '#4ade80';
-                        statusDiv.textContent = '✓ Message sent successfully! I\'ll get back to you soon.';
-                        
-                        form.reset();
-                        submitBtn.textContent = originalText;
-                        submitBtn.disabled = false;
-                        
-                        // Hide status after 5 seconds
-                        setTimeout(() => {
-                            statusDiv.style.display = 'none';
-                        }, 5000);
-                    })
-                    .catch(function(error) {
-                        console.error('ERROR:', error);
-                        statusDiv.style.background = 'rgba(239, 68, 68, 0.2)';
-                        statusDiv.style.color = '#f87171';
-                        statusDiv.textContent = 'Error: ' + (error.text || error.message || 'Failed to send message');
-                        
-                        submitBtn.textContent = originalText;
-                        submitBtn.disabled = false;
-                    });
-            });
-        });
 
         // --- QUICK NAVIGATION / COMMAND PALETTE ---
         const panel = document.getElementById('command-panel');
